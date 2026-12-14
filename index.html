@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>油管姐 · YouTube 新手经营助手（静态规则体验版）</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#mainContent">跳到主内容</a>
+
+    <!-- 顶栏：仅使用油管姐自身字标 + 显眼非官方声明（不含 YouTube 官方 Logo、不含假登录/假次数） -->
+    <header class="topbar">
+      <div class="shell topbar-inner">
+        <div class="brand-line">
+          <span class="ygj-wordmark">油管姐</span>
+          <span class="unofficial-tag">非 YouTube 官方产品 · 规则体验版</span>
+        </div>
+        <span class="status-pill">静态体验</span>
+      </div>
+    </header>
+
+    <main id="mainContent" class="shell main-area">
+      <!-- 首页：复用 8791 手机/桌面人像布局 + 白色圆角长条输入 + 新手5步入口 + 暂未开放说明 -->
+      <section id="screenAsk" class="screen ygj-home-screen" aria-labelledby="askHeading">
+        <div class="ygj-stage" aria-hidden="true">
+          <img
+            class="ygj-portrait"
+            src="./portrait.jpg"
+            width="941"
+            height="1140"
+            decoding="async"
+            alt=""
+          />
+          <div class="ygj-bottom-fade"></div>
+        </div>
+
+        <div class="ygj-home-overlay">
+          <h1 id="askHeading" class="ygj-title">你好，我是油管姐</h1>
+          <p class="ygj-subtitle">想做 YouTube？告诉我你卡在哪一步。</p>
+
+          <form id="askForm" class="ygj-ask-form" novalidate>
+            <div class="ygj-input-row">
+              <label for="topicInput" class="sr-only">输入你的 YouTube 起步问题</label>
+              <input
+                id="topicInput"
+                name="topic"
+                type="text"
+                maxlength="200"
+                autocomplete="off"
+                aria-describedby="topicError"
+                placeholder="输入问题，例如：我不想出镜，想试试做 YouTube"
+              />
+              <button type="button" id="clearTopicBtn" class="ygj-clear-btn hidden" aria-label="清空输入">
+                清空
+              </button>
+              <button type="submit" id="askSendBtn" class="ygj-send-btn" aria-label="发送">
+                <svg
+                  viewBox="0 0 24 24"
+                  width="20"
+                  height="20"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M12 19V5" />
+                  <path d="M5 12l7-7 7 7" />
+                </svg>
+                <span class="sr-only">发送</span>
+              </button>
+            </div>
+            <p id="topicError" class="inline-error hidden" role="alert"></p>
+
+            <div class="ygj-action-stack">
+              <button type="button" id="startZeroBtn" class="ygj-btn-outline">我想从零开始（5 步起步清单）</button>
+            </div>
+
+            <p class="unavailable-note" role="note">
+              现阶段仅开放「新手 5 步」与「本地文字规则问答」（非在线 AI）；频道诊断、会员与语音功能暂未开放。
+            </p>
+          </form>
+        </div>
+      </section>
+
+      <!-- 文字对话态：复用 8791 上半屏完整人脸 + 下半屏滚动文字气泡（纯文字，无语音/通话） -->
+      <section id="screenChat" class="screen ygj-chat-screen hidden" aria-label="与油管姐文字对话">
+        <div class="ygj-chat-stage" aria-hidden="true">
+          <img
+            class="ygj-chat-portrait"
+            src="./portrait.jpg"
+            width="941"
+            height="1140"
+            decoding="async"
+            alt=""
+          />
+          <div class="ygj-chat-fade"></div>
+        </div>
+
+        <div class="ygj-chat-top-bar">
+          <button type="button" id="chatBackHomeBtn" class="ygj-chat-back">← 返回首页</button>
+          <span class="ygj-chat-mode-tag">文字规则问答 · 非在线 AI</span>
+        </div>
+
+        <div class="ygj-chat-body">
+          <div
+            id="chatMessages"
+            class="ygj-messages"
+            role="log"
+            aria-live="polite"
+            aria-label="文字对话记录"
+          ></div>
+
+          <form id="chatForm" class="ygj-chat-composer" novalidate>
+            <div class="ygj-input-row">
+              <label for="chatInput" class="sr-only">继续输入文字问题</label>
+              <input
+                id="chatInput"
+                type="text"
+                maxlength="240"
+                autocomplete="off"
+                placeholder="输入消息..."
+              />
+              <button type="submit" id="chatSendBtn" class="ygj-send-btn" aria-label="发送">
+                <svg
+                  viewBox="0 0 24 24"
+                  width="20"
+                  height="20"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M12 19V5" />
+                  <path d="M5 12l7-7 7 7" />
+                </svg>
+                <span class="sr-only">发送</span>
+              </button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- 新手 5 步起步清单（纯本地规则内容，免登录免费） -->
+      <section id="screenStarter" class="screen ygj-starter-screen hidden" aria-labelledby="starterHeading">
+        <button type="button" id="backFromStarterBtn" class="back-link">← 返回首页</button>
+        <div class="starter-head">
+          <div>
+            <p class="starter-author">油管姐 · 新手起步清单</p>
+            <h1 id="starterHeading" class="starter-heading">从 0 开始做 YouTube（5 步照着做）</h1>
+          </div>
+          <span class="starter-tag">规则引导 · 非在线 AI</span>
+        </div>
+        <p class="starter-caption">
+          本清单为纯静态规则整理，不联网、不伪装在线 AI，不收集任何个人账号信息。频道诊断、会员与语音功能暂未开放；平台政策以 YouTube 官方帮助中心实时页面为准。
+        </p>
+        <div id="starterStepsList" class="starter-steps-list"></div>
+        <div class="starter-cta-row">
+          <button type="button" id="starterGoChatBtn" class="ygj-btn-red">去问油管姐（文字规则问答）</button>
+          <button type="button" id="starterGoHomeBtn" class="ygj-btn-secondary">返回首页</button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="shell">
+        <p>油管姐静态规则体验版 · 与 YouTube / Google 无官方隶属关系 · 频道诊断/会员/语音暂未开放</p>
+      </div>
+    </footer>
+
+    <script src="./app.js" defer></script>
+  </body>
+</html>
